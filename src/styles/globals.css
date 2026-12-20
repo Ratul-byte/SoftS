@@ -28,6 +28,8 @@ body {
   .btn-ghost { @apply btn border border-line bg-ink-700/60 text-fg hover:border-line-strong hover:bg-ink-600/70; }
   .btn-quiet { @apply btn px-3 py-2 text-fg-muted hover:bg-ink-700 hover:text-fg; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-ink-700/70 px-2.5 py-1 text-xs font-medium text-fg-muted; }
+  .field-label { @apply mb-1.5 block text-sm font-medium text-fg; }
+  .input { @apply block w-full rounded-xl border border-line bg-ink-900 px-3 py-2.5 text-sm text-fg placeholder:text-fg-faint focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40; }
   .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-fg-faint; }
   .h-grid {
     background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);

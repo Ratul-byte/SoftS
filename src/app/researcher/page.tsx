@@ -6,23 +6,32 @@ import { MainLayout } from "@/components/layout/MainLayout";
 import { BarList } from "@/components/researcher/BarList";
 import { DemoBadge, LoadingState } from "@/components/shared/primitives";
 import { ResearchStatCard } from "@/components/shared/ResearchStatCard";
-import { researchAnalyticsService } from "@/services";
 import type { ResearchSummary } from "@/types/research";
 
 export default function ResearcherPage() {
   const [data, setData] = useState<ResearchSummary | null>(null);
-  useEffect(() => { researchAnalyticsService.getSummary().then(setData); }, []);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    fetch("/api/researcher/summary", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("The researcher summary could not be loaded.");
+        return response.json() as Promise<ResearchSummary>;
+      })
+      .then(setData)
+      .catch((cause: Error) => setError(cause.message));
+  }, []);
   return (
     <MainLayout wide>
       <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-warn/30 bg-warn/10 p-4 sm:flex-row sm:items-center">
         <ShieldAlert className="h-6 w-6 shrink-0 text-warn" aria-hidden />
         <div className="flex-1">
-          <p className="text-sm font-semibold text-warn">Researcher area (prototype)</p>
-          <p className="text-xs text-fg-muted">Intended for study staff only. Not part of the participant experience. No real access control exists in this prototype.</p>
+          <p className="text-sm font-semibold text-warn">Researcher area</p>
+          <p className="text-xs text-fg-muted">Restricted study data. This view is available only to the authorized researcher account.</p>
         </div>
-        <DemoBadge>All figures are synthetic</DemoBadge>
+        <DemoBadge>Live database</DemoBadge>
       </div>
-      {!data ? <LoadingState label="Loading synthetic summary" /> : (
+      {error ? <p role="alert" className="panel p-6 text-sm text-bad">{error}</p> :
+      !data ? <LoadingState label="Loading research summary" /> : (
         <div className="space-y-6 animate-rise">
           <h1 className="text-3xl font-semibold tracking-tight">Study overview</h1>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
